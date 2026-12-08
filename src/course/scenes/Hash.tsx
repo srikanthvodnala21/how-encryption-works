@@ -135,7 +135,7 @@ export default function Hash({ step }: SceneProps) {
             const human = (s: number) => (s < 60 ? `${s.toFixed(0)} seconds` : s < 3600 ? `${(s / 60).toFixed(0)} minutes` : s < 86400 * 2 ? `${(s / 3600).toFixed(1)} hours` : s < 3.156e7 * 2 ? `${(s / 86400).toFixed(0)} days` : `${(s / 3.156e7).toLocaleString(undefined, { maximumFractionDigits: 0 })} years`)
             text(ctx, `bcrypt-style cost factor ${cost}: each hash does 2^${cost} = ${perGuess.toLocaleString()} rounds`, 20, 34, p.text, 13, 'left', 750)
             const L = 40
-            const bw = w - 120
+            const bw = w - 300
             const rows: [string, number, string][] = [
               ['fast hash (SHA-256)', 1e10, 'guesses / s on one GPU'],
               [`slow hash, cost ${cost}`, rate, 'guesses / s on one GPU'],

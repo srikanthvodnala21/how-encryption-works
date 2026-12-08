@@ -75,7 +75,7 @@ export default function Symmetric({ step }: SceneProps) {
             person(ax, 'Alice')
             person(bx, 'Bob')
             const f = (lt % 4) / 4
-            const mx = ax + 50 + (bx - ax - 100) * f
+            const mx = ax + 150 + (bx - ax - 300) * f
             const plain = 'MEET AT NOON'
             const cipher = '7f 3a c9 1e 08 b2 54 e1 9d 42 6c a0'
             const enc = f > 0.12
@@ -115,7 +115,7 @@ export default function Symmetric({ step }: SceneProps) {
                 if (r > 0) mono(ctx, 'mix in key → S-boxes → shuffle bits', x0 + 16 * cs + 14, y + cs / 2, p.muted, 10, 'left')
               }
             })
-            if (mode === 'rounds') text(ctx, 'A block cipher repeats simple rounds: XOR with round key (from K), substitute each 4-bit chunk via a lookup table, permute bits. AES does this 10–14 times on 128-bit blocks.', 20, h - 22, p.muted, 11, 'left')
+            if (mode === 'rounds') text(ctx, 'Each round: XOR a round key, substitute 4-bit chunks (S-box), permute bits. AES runs 10–14 rounds on 128-bit blocks.', 20, h - 22, p.muted, 11, 'left')
             else text(ctx, 'Change one plaintext bit (slider): after a few rounds about half of all bits differ. That “avalanche” hides any relation between inputs and outputs. (Toy 16-bit cipher.)', 20, h - 22, p.muted, 11, 'left')
             return
           }
@@ -204,9 +204,9 @@ export default function Symmetric({ step }: SceneProps) {
           // AEAD
           const f = (lt % 5) / 5
           const ax = 70
-          const bx = w - 110
+          const bx = w - 70
           const y = 120
-          const pkt = ax + 60 + (bx - ax - 160) * Math.min(1, f * 1.3)
+          const pkt = ax + 50 + (bx - ax - 360) * Math.min(1, f * 1.3)
           ctx.fillStyle = p.surface2
           rrect(ctx, pkt - 10, y - 30, 250, 60, 10)
           ctx.fill()
@@ -220,15 +220,15 @@ export default function Symmetric({ step }: SceneProps) {
             text(ctx, 'flips one bit: 1e → 1f', w / 2, y + 98, p.bad, 10.5, 'center')
           }
           text(ctx, 'Alice', ax, y, p.text, 12, 'center', 700)
-          text(ctx, 'Bob', bx + 60, y, p.text, 12, 'center', 700)
+          text(ctx, 'Bob', bx, y, p.text, 12, 'center', 700)
           if (f > 0.78) {
             const ok = !tamper
             ctx.fillStyle = alpha(ok ? p.good : p.bad, 0.18)
             ctx.strokeStyle = ok ? p.good : p.bad
-            rrect(ctx, bx - 120, y + 50, 240, 60, 10)
+            rrect(ctx, w / 2 - 150, y + 130, 300, 50, 10)
             ctx.fill()
             ctx.stroke()
-            text(ctx, ok ? 'tag valid ✓ decrypt: “MEET AT NOON”' : 'tag mismatch ✗ message rejected', bx, y + 80, ok ? p.good : p.bad, 12, 'center', 750)
+            text(ctx, ok ? 'tag valid ✓ decrypt: “MEET AT NOON”' : 'tag mismatch ✗ message rejected', w / 2, y + 155, ok ? p.good : p.bad, 12, 'center', 750)
           }
           text(ctx, 'Encryption hides content but does not stop tampering. Authenticated encryption (AES-GCM, ChaCha20-Poly1305) adds a tag:', 20, h - 60, p.muted, 11.5, 'left')
           text(ctx, 'a cryptographic checksum computed with the key. Any change, even one bit, is detected and the whole message is rejected.', 20, h - 40, p.muted, 11.5, 'left')

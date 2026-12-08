@@ -187,7 +187,8 @@ export default function E2ee({ step }: SceneProps) {
             ['screenshots, forwarding', 'the recipient can always share'],
           ]
           phone(w * 0.14, 150, 'your phone', p.good)
-          text(ctx, 'decrypted here', w * 0.14, 150, p.good, 10, 'center', 700)
+          text(ctx, 'decrypts', w * 0.14, 144, p.good, 10, 'center', 700)
+          text(ctx, 'here', w * 0.14, 158, p.good, 10, 'center', 700)
           threats.forEach(([a, b], i) => {
             const yy = 50 + i * 66
             if (lt < i * 0.6) return

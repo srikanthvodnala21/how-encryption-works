@@ -163,7 +163,7 @@ export default function Rsa({ step }: SceneProps) {
             const k = Math.min(pts.length, Math.floor(lt * 2) + 1)
             pts.slice(0, k).forEach(([d, y, n]) => {
               glowDot(ctx, X(y), Y(d), 5, p.bad)
-              text(ctx, n, X(y) + 8, Y(d) - 8, p.bad, 10, 'left', 650)
+              text(ctx, n, X(y) + 8, Y(d) + (n === 'RSA-240' ? 14 : -8), p.bad, 10, 'left', 650)
             })
             ctx.strokeStyle = p.good
             ctx.setLineDash([6, 5])

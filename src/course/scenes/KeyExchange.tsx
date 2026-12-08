@@ -53,10 +53,10 @@ export default function KeyExchange({ step }: SceneProps) {
             blob(ax, 80, common, 'common')
             blob(bx, 80, common, 'common')
             if (ph >= 1) {
-              blob(ax, 160, sa, 'secret colour (never sent)')
-              blob(bx, 160, sb, 'secret colour (never sent)')
-              blob(ax + 70, 160, ma, 'mixture')
-              blob(bx - 70, 160, mb, 'mixture')
+              blob(ax - 40, 160, sa, 'secret')
+              blob(bx + 40, 160, sb, 'secret')
+              blob(ax + 40, 160, ma, 'mixture')
+              blob(bx - 40, 160, mb, 'mixture')
             }
             if (ph >= 2) {
               const f = Math.min(1, (lt - 3.2) / 1.4)
@@ -191,7 +191,7 @@ export default function KeyExchange({ step }: SceneProps) {
           // elliptic curve y^2 = x^3 - 2x + 2 over reals
           const cx = w * 0.32
           const cy = h / 2
-          const sc = Math.min(60, h / 6.5)
+          const sc = Math.min(52, h / 8)
           const X = (x: number) => cx + x * sc
           const Y = (y: number) => cy - y * sc
           ctx.strokeStyle = p.grid
